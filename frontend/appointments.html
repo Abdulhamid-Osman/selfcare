@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - BeautyCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome@6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-purple">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-spa me-2"></i>BeautyCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="appointments.html">Appointments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="goals.html">My Goals</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <div class="auth-element">
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="register.html">Register</a>
+                        </li>
+                    </div>
+                    
+                    <div class="user-element" style="display: none;">
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">
+                                <i class="fas fa-shopping-cart"></i>
+                                Cart <span id="cartCount" class="badge bg-danger" style="display: none;">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <span class="user-name"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Profile</a></li>
+                                <li><a class="dropdown-item" href="orders.html">My Orders</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                            </ul>
+                        </li>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointments Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Beauty Appointments</h1>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" id="appointmentsTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="book-appointment-tab" data-bs-toggle="tab" 
+                        data-bs-target="#book-appointment" type="button" role="tab">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="my-appointments-tab" data-bs-toggle="tab" 
+                        data-bs-target="#my-appointments" type="button" role="tab">
+                    <i class="fas fa-list me-2"></i>My Appointments
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="appointmentsTabContent">
+            <!-- Book Appointment Tab -->
+            <div class="tab-pane fade show active" id="book-appointment" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Book New Appointment</h5>
+                                <form id="bookAppointmentForm">
+                                    <div class="mb-3">
+                                        <label for="serviceType" class="form-label">Service Type</label>
+                                        <select class="form-select" id="serviceType" required>
+                                            <option value="">Choose a service...</option>
+                                            <option value="facial">Facial Treatment</option>
+                                            <option value="massage">Relaxing Massage</option>
+                                            <option value="manicure">Manicure</option>
+                                            <option value="pedicure">Pedicure</option>
+                                            <option value="hair-styling">Hair Styling</option>
+                                            <option value="makeup">Makeup Service</option>
+                                        </select>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="appointmentDate" class="form-label">Date</label>
+                                            <input type="date" class="form-control" id="appointmentDate" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="appointmentTime" class="form-label">Time</label>
+                                            <input type="time" class="form-control" id="appointmentTime" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="duration" class="form-label">Duration</label>
+                                        <select class="form-select" id="duration" required>
+                                            <option value="30">30 minutes</option>
+                                            <option value="60" selected>60 minutes</option>
+                                            <option value="90">90 minutes</option>
+                                            <option value="120">120 minutes</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="appointmentNotes" class="form-label">Additional Notes</label>
+                                        <textarea class="form-control" id="appointmentNotes" rows="3" 
+                                                  placeholder="Any special requests or requirements..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100" id="bookAppointmentBtn">
+                                        Book Appointment
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Appointments Tab -->
+            <div class="tab-pane fade" id="my-appointments" role="tabpanel">
+                <div id="loadingAppointments" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading your appointments...</p>
+                </div>
+                <div class="row" id="appointmentsList">
+                    <!-- Appointments will be loaded here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>BeautyCare</h5>
+                    <p>Your complete self-care and beauty management solution.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 BeautyCare. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/appointment.js"></script>
+</body>
+</html>

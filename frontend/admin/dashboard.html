@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BeautyCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome@6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/admin.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <nav class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <h4 class="mb-0">
+                    <i class="fas fa-spa me-2"></i>BeautyCare
+                </h4>
+                <small class="text-muted">Admin Panel</small>
+            </div>
+            
+            <ul class="nav flex-column sidebar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="manage-products.html">
+                        <i class="fas fa-cube"></i>Products
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="manage-orders.html">
+                        <i class="fas fa-shopping-bag"></i>Orders
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="manage-appointments.html">
+                        <i class="fas fa-calendar-alt"></i>Appointments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="manage-suppliers.html">
+                        <i class="fas fa-truck"></i>Suppliers
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="reports.html">
+                        <i class="fas fa-chart-bar"></i>Reports
+                    </a>
+                </li>
+                <li class="nav-item mt-3">
+                    <a class="nav-link" href="../index.html">
+                        <i class="fas fa-home"></i>Back to Site
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-3 d-md-none" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h5 class="mb-0">Dashboard</h5>
+                </div>
+                <div class="d-flex align-items-center">
+                    <select class="form-select form-select-sm me-2" id="dateFilter" style="width: auto;">
+                        <option value="today">Today</option>
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    <button class="btn btn-outline-primary btn-sm" id="refreshDashboard">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Stats Cards -->
+                <div id="loadingStats" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading dashboard data...</p>
+                </div>
+
+                <div id="dashboardStats" class="row g-3 mb-4" style="display: none;">
+                    <!-- Sales Card -->
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card dashboard-card card-sales">
+                            <div class="card-body">
+                                <i class="fas fa-dollar-sign text-success"></i>
+                                <h6 class="card-title">TOTAL SALES</h6>
+                                <h3 class="card-value text-success" id="totalSales">ksh 0.00</h3>
+                                <small class="text-muted">
+                                    <i class="fas fa-arrow-up text-success"></i>
+                                    ksh<span id="weeklySales">0.00</span> this week
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Card -->
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card dashboard-card card-orders">
+                            <div class="card-body">
+                                <i class="fas fa-shopping-bag text-primary"></i>
+                                <h6 class="card-title">TOTAL ORDERS</h6>
+                                <h3 class="card-value text-primary" id="totalOrders">0</h3>
+                                <small class="text-muted">
+                                    <span id="pendingOrders">0</span> pending orders
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Card -->
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card dashboard-card card-products">
+                            <div class="card-body">
+                                <i class="fas fa-cube text-warning"></i>
+                                <h6 class="card-title">PRODUCTS</h6>
+                                <h3 class="card-value text-warning" id="totalProducts">0</h3>
+                                <small class="text-muted">
+                                    <span id="lowStockProducts">0</span> low stock items
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments Card -->
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card dashboard-card card-appointments">
+                            <div class="card-body">
+                                <i class="fas fa-calendar-alt text-danger"></i>
+                                <h6 class="card-title">APPOINTMENTS</h6>
+                                <h3 class="card-value text-danger" id="totalAppointments">0</h3>
+                                <small class="text-muted">
+                                    <span id="todayAppointments">0</span> appointments today
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="chart-container">
+                            <h6 class="mb-3">Quick Actions</h6>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <a href="manage-products.html" class="btn btn-outline-primary w-100">
+                                        <i class="fas fa-plus me-2"></i>Add Product
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="manage-orders.html" class="btn btn-outline-success w-100">
+                                        <i class="fas fa-eye me-2"></i>View Orders
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="manage-appointments.html" class="btn btn-outline-info w-100">
+                                        <i class="fas fa-calendar me-2"></i>Manage Appointments
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="reports.html" class="btn btn-outline-warning w-100">
+                                        <i class="fas fa-chart-bar me-2"></i>View Reports
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/admin/dashboard.js"></script>
+</body>
+</html>

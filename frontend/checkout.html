@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - BeautyCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome@6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-purple">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-spa me-2"></i>BeautyCare
+            </a>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Checkout</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Checkout Form -->
+            <div class="col-lg-8">
+                <form id="checkoutForm">
+                    <!-- Shipping Address -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-shipping-fast me-2"></i>Shipping Address</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <label for="street" class="form-label">Street Address</label>
+                                    <input type="text" class="form-control" id="street" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="state" class="form-label">State</label>
+                                    <input type="text" class="form-control" id="state" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="zipCode" class="form-label">ZIP Code</label>
+                                    <input type="text" class="form-control" id="zipCode" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Information -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Payment Method</h5>
+    </div>
+    <div class="card-body">
+        <!-- Payment Method Selection -->
+        <div class="mb-4">
+            <label class="form-label fw-bold">Select Payment Method</label>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-check card border p-3 h-100">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="cashOnDelivery" value="cash_on_delivery" checked>
+                        <label class="form-check-label fw-bold" for="cashOnDelivery">
+                            <i class="fas fa-money-bill-wave text-success me-2"></i>Cash on Delivery
+                        </label>
+                        <p class="text-muted mt-2 mb-0 small">Pay when you receive your order</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="form-check card border p-3 h-100">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="mpesa" value="mpesa">
+                        <label class="form-check-label fw-bold" for="mpesa">
+                            <i class="fas fa-mobile-alt text-primary me-2"></i>M-Pesa
+                        </label>
+                        <p class="text-muted mt-2 mb-0 small">Pay via M-Pesa and enter reference code</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- M-Pesa Reference Code (Hidden by default) -->
+        <div id="mpesaSection" style="display: none;">
+            <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle me-2"></i>M-Pesa Payment Instructions</h6>
+                <ol class="mb-2 small">
+                    <li>Go to M-Pesa on your phone</li>
+                    <li>Select "Lipa Na M-Pesa"</li>
+                    <li>Enter Till Number: <strong>123456</strong></li>
+                    <li>Enter Amount: $<span id="mpesaAmount">0.00</span></li>
+                    <li>Enter your M-Pesa PIN</li>
+                    <li>Enter the transaction code below</li>
+                </ol>
+            </div>
+            <div class="mb-3">
+                <label for="mpesaReference" class="form-label">M-Pesa Transaction Code</label>
+                <input type="text" class="form-control" id="mpesaReference" placeholder="e.g., RLX9B2Q5K1" maxlength="10">
+                <div class="form-text">Enter the 10-digit M-Pesa transaction code</div>
+            </div>
+        </div>
+
+        <!-- Cash on Delivery Message -->
+        <div id="codSection">
+            <div class="alert alert-success">
+                <i class="fas fa-info-circle me-2"></i>
+                You'll pay <strong>$<span id="codAmount">0.00</span></strong> when your order is delivered.
+            </div>
+        </div>
+    </div>
+</div>
+
+                    <input type="hidden" id="totalAmount" name="totalAmount">
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="placeOrderBtn">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="orderSummary">
+                            <!-- Order items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>BeautyCare</h5>
+                    <p>Your complete self-care and beauty management solution.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 BeautyCare. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+</body>
+</html>
